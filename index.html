@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>返犬大冰的小屋吴伊凡</title>
+<style>html{color-scheme:light dark}body{margin:clamp(12px,4vw,40px) auto;padding-inline:12px;max-width:1024px;font-family:system-ui,sans-serif}</style>
+</head>
+<body>
+<div id="creator-preview">
+  <header><span class="signal" aria-hidden="true"></span><h2>返犬大冰的小屋吴伊凡</h2><span class="tag">唱歌博主筛选 · 虚构样本</span></header>
+  <form aria-label="爆款作品筛选">
+    <h3>按作品找博主</h3>
+    <div class="fields">
+      <label>平台<select name="platform"><option value="">全部平台</option><option>巨量星图</option><option>小红书蒲公英</option><option>抖音全站</option></select></label>
+      <label>关键词<input name="keyword" value="翻唱"></label>
+      <label>单条播放量下限<input name="views" type="number" min="0" placeholder="例如 500000"></label>
+      <label>粉丝量下限<input name="followers" type="number" min="0" placeholder="例如 10000"></label>
+      <button type="submit">筛选作品</button>
+    </div>
+  </form>
+  <form aria-label="商单价格筛选">
+    <h3>按价格找博主</h3>
+    <div class="fields price">
+      <label>最低价（元）<input name="min" type="number" min="0" placeholder="不限"></label>
+      <label>最高价（元）<input name="max" type="number" min="0" placeholder="不限"></label>
+      <button type="submit">按价格筛选</button>
+    </div>
+    <p class="error" role="alert"></p>
+  </form>
+  <section aria-label="候选结果">
+    <div class="results-heading"><h3>候选结果</h3><span class="status" aria-live="polite"></span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>博主</th><th>最高热度作品</th><th>粉丝量</th><th>商业报价单</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</div>
+<style>
+#creator-preview{color-scheme:light dark;--sheet:light-dark(#fff,#1c2321);--ink:light-dark(#142520,#edf8f3);--soft:light-dark(#4d645b,#abc4b9);--line:light-dark(#dbe6e0,#40534b);--accent:light-dark(#146249,#a2e8c9);--button-ink:light-dark(#fff,#142520);--tint:light-dark(#edf7f2,#283c34);background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:16px;font:14px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden}
+#creator-preview *{box-sizing:border-box}
+#creator-preview header,#creator-preview form,#creator-preview section{padding:16px 22px}
+#creator-preview header,#creator-preview form{border-bottom:1px solid var(--line)}
+#creator-preview header,#creator-preview .results-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#creator-preview h2,#creator-preview h3{margin:0}
+#creator-preview h2{font-size:22px}
+#creator-preview h3{font-size:15px}
+#creator-preview .signal{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+#creator-preview .tag{margin-left:auto;color:var(--accent);background:var(--tint);padding:4px 9px;border-radius:6px;font-size:12px}
+#creator-preview .fields{display:grid;grid-template-columns:repeat(4,minmax(80px,1fr)) auto;align-items:end;gap:10px;margin-top:10px}
+#creator-preview .price{grid-template-columns:repeat(2,minmax(90px,170px)) auto;justify-content:start}
+#creator-preview label{display:grid;gap:4px;color:var(--soft);font-size:12px}
+#creator-preview input,#creator-preview select,#creator-preview button{min-height:39px;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:inherit;color:var(--ink);background:var(--sheet);min-width:0}
+#creator-preview button{background:var(--accent);color:var(--button-ink);font-weight:650;padding-inline:13px}
+#creator-preview .status,#creator-preview small{color:var(--soft);font-size:12px}
+#creator-preview small{display:block}
+#creator-preview .error{color:light-dark(#9e2525,#ffb8af);margin:6px 0 0}
+#creator-preview .error:empty{display:none}
+#creator-preview .table-wrap{overflow-x:auto}
+#creator-preview table{border-collapse:collapse;width:100%;min-width:450px;text-align:left;margin-top:10px}
+#creator-preview th,#creator-preview td{padding:10px 10px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+#creator-preview th{color:var(--soft);font-size:12px}
+#creator-preview td strong{display:block}
+@media(max-width:650px){#creator-preview .fields{grid-template-columns:repeat(2,minmax(0,1fr))}#creator-preview header,#creator-preview form,#creator-preview section{padding:13px}}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('creator-preview');
+  const [workForm, priceForm] = root.querySelectorAll('form');
+  const body = root.querySelector('tbody');
+  const status = root.querySelector('.status');
+  const error = root.querySelector('.error');
+  const creators = [
+    {name:'示例歌手 A', platform:'巨量星图', title:'《示例曲目 A》翻唱', fans:128000, plays:860000, metric:'86 万播放', quotes:[['植入视频',4800]], state:'有下单入口'},
+    {name:'示例歌手 B', platform:'小红书蒲公英', title:'《示例曲目 B》弹唱', fans:38000, plays:null, metric:'12,600 阅读 · 播放量未显示', quotes:[['图文',3000],['视频',6200]], state:'有合作入口'},
+    {name:'示例歌手 C', platform:'抖音全站', title:'《示例曲目 C》清唱翻唱', fans:15000, plays:null, metric:'播放量未核实', quotes:[], state:'待核实'}
+  ];
+  const number = new Intl.NumberFormat('zh-CN');
+  function render(rows, mode) {
+    status.textContent = mode + ' · ' + rows.length + ' 位';
+    body.innerHTML = rows.map(row => `
+      <tr><td><strong>${row.name}</strong><small>${row.platform}</small></td>
+      <td><strong>${row.title}</strong><small>${row.metric}</small></td>
+      <td>${number.format(row.fans)}</td>
+      <td>${row.quotes.map(([kind, amount]) => kind + ' ¥' + number.format(amount)).join('<br>') || '待询价'}<small>${row.state}</small></td></tr>
+    `).join('') || '<tr><td colspan="4">没有符合这组条件的样本。</td></tr>';
+  }
+  const value = (form, name) => form.elements.namedItem(name).value;
+  workForm.addEventListener('submit', event => {
+    event.preventDefault();
+    error.textContent = '';
+    const platform = value(workForm, 'platform');
+    const keyword = value(workForm, 'keyword').trim().toLowerCase();
+    const minimumPlays = value(workForm, 'views');
+    const minimumFans = Number(value(workForm, 'followers'));
+    const rows = creators.filter(row =>
+      (!platform || row.platform === platform) &&
+      (row.title + row.name).toLowerCase().includes(keyword) &&
+      row.fans >= minimumFans &&
+      (!minimumPlays || (row.plays !== null && row.plays >= Number(minimumPlays)))
+    );
+    render(rows, '按作品');
+  });
+  priceForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const min = Number(value(priceForm, 'min'));
+    const max = Number(value(priceForm, 'max') || Infinity);
+    error.textContent = min > max ? '最低价需要小于或等于最高价。' : '';
+    if (min > max) return;
+    const rows = creators.map(row => ({
+      ...row,
+      quotes: row.quotes.filter(([, amount]) => amount >= min && amount <= max)
+    })).filter(row => row.quotes.length || (min === 0 && max === Infinity));
+    render(rows, '按报价');
+  });
+  render(creators, '近期作品样本');
+})();
+</script>
+</body>
+</html>
